@@ -4,7 +4,7 @@ import './Treatment.css';
 import useScrollReveal from '../../hooks/useScrollReveal';
 
 // Images loaded from your assets/images folder
-import consultationImg from '../../assets/images/consultation.png';
+import consultationImg from '../../assets/images/Consultation.png';
 import planImg from '../../assets/images/plan.png';
 import therapyImg from '../../assets/images/therapy.png';
 import monitoringImg from '../../assets/images/monitoring.png';
