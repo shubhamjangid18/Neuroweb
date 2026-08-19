@@ -1,5 +1,5 @@
 import './Footer.css';
-import logo from '../../assets/images/logoTT.png';
+import logo from '../../assets/images/neurologylogo.png';
 import useScrollReveal from '../../hooks/useScrollReveal';
 
 export default function Footer() {
@@ -39,11 +39,12 @@ export default function Footer() {
           </div>
         </div>
 
+        <div className="footer-divider" aria-hidden="true"></div>
+
         <div className="footer-links">
           <div className="footer-column">
             <span className="footer-heading">Explore</span>
             <a href="#about">About</a>
-            <a href="#conditions">Conditions</a>
             <a href="#treatment">Treatment</a>
             <a href="#services">Services</a>
           </div>
@@ -56,14 +57,14 @@ export default function Footer() {
           <div className="footer-column">
             <span className="footer-heading">Contact</span>
             <a href="tel:+911234567890">+91 12345 67890</a>
-            <a href="mailto:care@neuroprecision.com">care@neuroprecision.com</a>
+            <a href="mailto:kale@Neurotherephy.com">kale@Neurotherephy.com</a>
             <span className="footer-address">204 Wellness Avenue, Pune, Maharashtra</span>
           </div>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} NeuroPrecision Clinic. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Neuro Clinic. All rights reserved. Made by CreadorDesigns </p>
       </div>
     </footer>
   );

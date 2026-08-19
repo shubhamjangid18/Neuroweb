@@ -2,11 +2,13 @@
    Navbar — floating rounded pill, dark navy theme
    ========================================================= */
 .navbar-wrap {
-  position: sticky;
+  position: fixed;      /* pehle sticky tha */
   top: 0;
+  left: 0;
+  width: 100%;
   z-index: 100;
   padding: 18px clamp(16px, 4vw, 32px) 0;
-  background: var(--color-navy-950);
+  background: transparent;
   animation: navbar-drop-in 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -68,7 +70,7 @@
 }
 
 /* =========================================================
-   Logo — bigger, with subtle glow + float animation
+   Logo — image only, bigger size, no hover animation
    ========================================================= */
 .navbar-logo {
   position: relative;
@@ -76,53 +78,41 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  transition: transform 0.35s ease;
+  text-decoration: none;
+
+  /* reset all default <button> styling so it looks exactly like
+     the old <a> tag did — no white box, no border, no shadow */
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none !important;
 }
 
-.navbar-logo:hover {
-  transform: scale(1.06);
+.navbar-logo:focus {
+  outline: none;
+}
+
+.navbar-logo:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+  border-radius: 8px;
 }
 
 .navbar-logo-icon {
-  width: 180px;
-  height: 80px;
+  width: auto;
+  height: 100px;
   object-fit: contain;
-  filter: brightness(0) invert(1) drop-shadow(0 0 0 rgba(34, 211, 238, 0));
-  transition: transform 0.5s ease, filter 0.5s ease;
-  animation: logoFloat 4.5s ease-in-out infinite;
-}
-
-@keyframes logoFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
-}
-
-.navbar-logo:hover .navbar-logo-icon {
-  transform: scale(1.08);
-  filter: brightness(0) invert(1) drop-shadow(0 0 10px rgba(34, 211, 238, 0.55));
-}
-
-.logo-clicked {
-  animation: logoPulse 0.6s ease;
-}
-
-@keyframes logoPulse {
-  0% { transform: scale(1) rotate(0deg); }
-  30% { transform: scale(1.15) rotate(-8deg); }
-  60% { transform: scale(0.95) rotate(8deg); }
-  100% { transform: scale(1) rotate(0deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .navbar-logo-icon {
-    animation: none;
-  }
+  display: block;
 }
 
 @media (max-width: 640px) {
   .navbar-logo-icon {
-    width: 120px;
-    height: 54px;
+    height: 52px;
   }
 }
 
@@ -354,8 +344,6 @@
 @media (prefers-reduced-motion: reduce) {
   .navbar-wrap,
   .navbar-floating::before,
-  .navbar-logo,
-  .navbar-logo-icon,
   .navbar-pill a::before,
   .navbar-cta,
   .navbar-cta::before {

@@ -1,6 +1,45 @@
 import { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import './Hero.css';
 import { useBookingModal } from '../../context/BookingModalContext';
+import brainVideo from '../../assets/video/Brainv.mp4';
+
+// Stagger the hero content children in sequence
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { type: 'spring', stiffness: 90, damping: 16 },
+  },
+};
+
+const statsContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.12, delayChildren: 0.05 },
+  },
+};
+
+const statCardVariants = {
+  hidden: { opacity: 0, y: 20, scale: 0.94 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { type: 'spring', stiffness: 110, damping: 14 },
+  },
+};
 
 export default function Hero() {
   const canvasRef = useRef(null);
@@ -94,41 +133,94 @@ export default function Hero() {
     <section className="hero">
       <canvas ref={canvasRef} className="hero-canvas" aria-hidden="true"></canvas>
 
+      {/* Brain background video */}
+      <video
+        className="hero-brain-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden="true"
+      >
+        <source src={brainVideo} type="video/mp4" />
+      </video>
+
       <div className="hero-glow hero-glow-1" aria-hidden="true"></div>
       <div className="hero-glow hero-glow-2" aria-hidden="true"></div>
 
-      <div className="hero-content">
-        <span className="hero-badge hero-anim hero-anim-1">
+      <motion.div
+        className="hero-content"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
+        <motion.span className="hero-badge" variants={itemVariants}>
           <span className="hero-badge-dot"></span>
           Trusted neurological care since day one
-        </span>
+        </motion.span>
 
-        <h1 className="hero-title hero-anim hero-anim-2">
+        <motion.h1 className="hero-title" variants={itemVariants}>
           Precision care for<br />
           <span className="hero-title-gradient">neuro-paralysis recovery</span>
-        </h1>
+        </motion.h1>
 
-        <p className="hero-subtitle hero-anim hero-anim-3">
+        <motion.p className="hero-subtitle" variants={itemVariants}>
           Evidence-based treatment plans, built by specialists who treat the
           nervous system as a whole — not a single symptom.
-        </p>
+        </motion.p>
 
-        <div className="hero-actions hero-anim hero-anim-4">
-          <button onClick={openModal} className="hero-btn-primary">Book a consultation</button>
-          <a href="#about" className="hero-btn-secondary">Learn how we treat →</a>
-        </div>
+        <motion.div className="hero-actions" variants={itemVariants}>
+          <motion.button
+            onClick={openModal}
+            className="hero-btn-primary"
+            whileHover={{ y: -3, transition: { type: 'spring', stiffness: 300, damping: 15 } }}
+            whileTap={{ scale: 0.97 }}
+          >
+            Book a consultation
+          </motion.button>
+          <motion.a
+            href="#about"
+            className="hero-btn-secondary"
+            whileHover={{ x: 3 }}
+          >
+            Learn how we treat →
+          </motion.a>
+        </motion.div>
 
-        <div className="hero-floating-stats hero-anim hero-anim-5">
-          <div className="hero-stat-card hero-stat-card-1">
+        <motion.div
+          className="hero-floating-stats"
+          variants={statsContainerVariants}
+        >
+          <motion.div
+            className="hero-stat-card hero-stat-card-1"
+            variants={statCardVariants}
+            whileHover={{
+              y: -6,
+              scale: 1.03,
+              transition: { type: 'spring', stiffness: 300, damping: 14 },
+            }}
+            animate={{ y: [0, -8, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+          >
             <span className="hero-stat-number">15+</span>
             <span className="hero-stat-label">Years of practice</span>
-          </div>
-          <div className="hero-stat-card hero-stat-card-2">
+          </motion.div>
+          <motion.div
+            className="hero-stat-card hero-stat-card-2"
+            variants={statCardVariants}
+            whileHover={{
+              y: -6,
+              scale: 1.03,
+              transition: { type: 'spring', stiffness: 300, damping: 14 },
+            }}
+            animate={{ y: [0, -8, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1.4 }}
+          >
             <span className="hero-stat-number">94%</span>
             <span className="hero-stat-label">Improvement rate</span>
-          </div>
-        </div>
-      </div>
+          </motion.div>
+        </motion.div>
+      </motion.div>
 
       <div className="hero-scroll-cue" aria-hidden="true">
         <span></span>

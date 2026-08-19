@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     question: 'Can children be treated here?',
-    answer: 'Yes, we treat pediatric conditions including cerebral palsy and Erb\'s palsy, with treatment plans adjusted as the child grows.',
+    answer: "Yes, we treat pediatric conditions including cerebral palsy and Erb's palsy, with treatment plans adjusted as the child grows.",
   },
   {
     question: 'How often will I need therapy sessions?',
@@ -34,8 +34,7 @@ const faqs = [
 ];
 
 export default function FAQ() {
-
-  const [openIndex, setOpenIndex] = useState(null);
+  const [openIndex, setOpenIndex] = useState(0);
   const revealRef = useScrollReveal();
 
   const toggle = (index) => {
@@ -44,25 +43,64 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="section faq-section">
-      <span className="section-eyebrow">Questions</span>
-      <h2 className="section-title">Frequently asked questions</h2>
-      <div className="faq-list">
-        {faqs.map((item, index) => {
-          const isOpen = openIndex === index;
-          return (
-            <div className={`faq-item ${isOpen ? 'faq-item-open' : ''}`} key={item.question}>
-              <button
-                className="faq-question"
-                onClick={() => toggle(index)}
-                aria-expanded={isOpen}
+      <div className="faq-container" ref={revealRef}>
+        <div className="faq-intro">
+          <span className="faq-eyebrow">
+            <span className="faq-eyebrow-icon">+</span>
+            Frequently asked questions
+          </span>
+
+          <h2 className="faq-title">
+            Frequently asked<br />
+            <span className="faq-title-accent">questions</span>
+          </h2>
+
+          <p className="faq-subtitle">
+            Straightforward answers about treatment, appointments, and what to
+            expect from care — no jargon, no guesswork.
+          </p>
+        </div>
+
+        <div className="faq-list">
+          {faqs.map((item, index) => {
+            const isOpen = openIndex === index;
+            return (
+              <div
+                className={`faq-item ${isOpen ? 'faq-item-open' : ''}`}
+                key={item.question}
               >
-                <span>{item.question}</span>
-                <span className="faq-icon">{isOpen ? '−' : '+'}</span>
-              </button>
-              {isOpen && <p className="faq-answer">{item.answer}</p>}
-            </div>
-          );
-        })}
+                <button
+                  className="faq-question"
+                  onClick={() => toggle(index)}
+                  aria-expanded={isOpen}
+                >
+                  <span>{item.question}</span>
+                  <span className="faq-icon-btn" aria-hidden="true">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M2.5 5L7 9.5L11.5 5"
+                        stroke="white"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
+
+                <div className="faq-answer-wrap">
+                  <p className="faq-answer">{item.answer}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

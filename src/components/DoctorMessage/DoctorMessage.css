@@ -1,0 +1,293 @@
+/* =========================================================
+   Doctor's Message — left photo, right empathetic text
+   ========================================================= */
+.doctor-msg-wrap {
+  position: relative;
+  width: 100%;
+  padding: clamp(60px, 8vw, 100px) clamp(16px, 4vw, 32px);
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 55%, #ffffff 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ---------- Ambient background layers ---------- */
+.doctor-msg-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dm-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.dm-orb-blue {
+  width: 460px;
+  height: 460px;
+  background: #0b5ed7;
+  opacity: 0.1;
+  top: -160px;
+  left: -140px;
+  animation: dm-float-a 10s ease-in-out infinite;
+}
+
+.dm-orb-cyan {
+  width: 360px;
+  height: 360px;
+  background: #06b6d4;
+  opacity: 0.1;
+  bottom: -140px;
+  right: -100px;
+  animation: dm-float-b 12s ease-in-out infinite;
+}
+
+@keyframes dm-float-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, 24px) scale(1.08); }
+}
+
+@keyframes dm-float-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-24px, -20px) scale(1.1); }
+}
+
+.dm-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(11, 94, 215, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 0%, transparent 75%);
+  opacity: 0.5;
+}
+
+.dm-particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(11, 94, 215, 0.35);
+  filter: blur(0.5px);
+  animation: dm-drift 9s ease-in-out infinite;
+}
+.dm-particle:nth-child(4) { top: 18%; left: 46%; animation-delay: 0s; }
+.dm-particle:nth-child(5) { top: 62%; left: 58%; animation-delay: 2.4s; background: rgba(6, 182, 212, 0.35); }
+.dm-particle:nth-child(6) { top: 40%; left: 70%; animation-delay: 4.8s; }
+
+@keyframes dm-drift {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+  50% { transform: translateY(-22px) translateX(8px); opacity: 0.9; }
+}
+
+.doctor-msg-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(32px, 6vw, 72px);
+}
+
+/* ---------- Left: Photo ---------- */
+.doctor-msg-photo-col {
+  position: relative;
+  flex: 0 0 38%;
+  display: flex;
+  justify-content: center;
+  perspective: 900px;
+}
+
+.doctor-msg-photo-frame {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #0b1e3d 0%, #081527 100%);
+  box-shadow: 0 24px 48px -18px rgba(6, 14, 28, 0.35);
+  z-index: 2;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.doctor-msg-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* light-glint sweep — a plain span animated by Framer would need JS timing,
+   so this one stays a CSS hover effect for simplicity */
+.doctor-msg-photo-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.28) 50%, transparent 60%);
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 3;
+}
+.doctor-msg-photo-frame:hover .doctor-msg-photo-shine {
+  transform: translateX(120%);
+}
+
+.doctor-msg-photo-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(11, 94, 215, 0.22), transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+/* ---------- Right: Text ---------- */
+.doctor-msg-text-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.doctor-msg-quote {
+  display: inline-block;
+  color: rgba(11, 94, 215, 0.18);
+  margin-bottom: -6px;
+}
+
+.doctor-msg-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #06b6d4;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  padding: 6px 14px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.doctor-msg-tag-shine {
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: dm-shimmer 3.2s ease-in-out 1.5s infinite;
+}
+
+@keyframes dm-shimmer {
+  0% { left: -60%; }
+  35%, 100% { left: 130%; }
+}
+
+.doctor-msg-heading {
+  position: relative;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0b1e3d;
+  margin: 0;
+}
+
+.doctor-msg-underline {
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0b5ed7, #06b6d4);
+  transform-origin: left;
+}
+
+.doctor-msg-body {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #4a5568;
+  margin: 0;
+  max-width: 560px;
+}
+
+.doctor-msg-signature {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 16px;
+  border-left: 2px solid rgba(11, 94, 215, 0.35);
+}
+
+.doctor-msg-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #0b1e3d;
+}
+
+.doctor-msg-designation {
+  font-size: 0.85rem;
+  color: #718096;
+}
+
+/* ---------- Responsive: stack on mobile ---------- */
+@media (max-width: 768px) {
+  .doctor-msg-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .doctor-msg-photo-col {
+    flex: none;
+  }
+
+  .doctor-msg-photo-frame {
+    max-width: 260px;
+  }
+
+  .doctor-msg-tag,
+  .doctor-msg-quote {
+    align-self: center;
+  }
+
+  .doctor-msg-underline {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .doctor-msg-body {
+    max-width: 100%;
+  }
+
+  .doctor-msg-signature {
+    align-items: center;
+    border-left: none;
+    padding-left: 0;
+    border-top: 2px solid rgba(11, 94, 215, 0.35);
+    padding-top: 8px;
+  }
+}
+
+/* Respect users who prefer reduced motion — Framer Motion respects this
+   automatically via the browser's reduced-motion setting for spring/tween,
+   this covers the remaining CSS-only bits */
+@media (prefers-reduced-motion: reduce) {
+  .dm-orb,
+  .dm-particle,
+  .doctor-msg-photo-shine,
+  .doctor-msg-tag-shine {
+    animation: none !important;
+  }
+}
