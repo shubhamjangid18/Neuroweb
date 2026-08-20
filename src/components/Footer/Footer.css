@@ -3,7 +3,22 @@
    Layers (bottom to top): real background photo (Ken Burns pan/zoom,
    loaded from a URL — no local asset needed), dark scrim, noise,
    aurora blobs, hairline grid, wave divider, trust strip, main content.
+
+   MOBILE-RESPONSIVE PASS:
+   - box-sizing: border-box scoped to footer to kill horizontal overflow
+   - breakpoints consolidated: 1024 / 768 / 600 / 420px
+   - trust strip becomes a clean 2x2 grid on phones instead of a stack
+   - logo/tagline overlap fixed for small screens
+   - contact cards truncate long text instead of overflowing
+   - back-to-top button respects iOS safe-area and has a proper tap target
    ========================================================================== */
+
+.footer,
+.footer *,
+.footer *::before,
+.footer *::after {
+  box-sizing: border-box;
+}
 
 .footer {
   --footer-bg: #050b18;
@@ -20,6 +35,8 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  width: 100%;
+  max-width: 100vw;
   background: var(--footer-bg);
   color: var(--footer-ink);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -229,7 +246,7 @@
 .footer-logo-panel {
   display: flex;
   align-items: center;
-  margin: 0 0 -18px;
+  margin: 0;
 }
 
 .footer-logo {
@@ -281,8 +298,8 @@
 }
 
 .footer-social-icon {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -347,6 +364,7 @@
   text-decoration: none;
   font-size: 14.5px;
   opacity: 0.85;
+  padding: 4px 0;
   transition: opacity 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
@@ -354,7 +372,7 @@
   content: '';
   position: absolute;
   left: 0;
-  bottom: -3px;
+  bottom: 1px;
   width: 100%;
   height: 1px;
   background: var(--footer-accent);
@@ -390,6 +408,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--footer-line);
   border-radius: 16px;
@@ -426,10 +445,14 @@ a.footer-contact-card:focus-visible {
 .footer-contact-text {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-width: 0;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
-  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .footer-contact-text small {
@@ -438,6 +461,7 @@ a.footer-contact-card:focus-visible {
   color: var(--footer-faint);
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  white-space: normal;
 }
 
 /* ---- Bottom bar ---- */
@@ -470,8 +494,8 @@ a.footer-contact-card:focus-visible {
 /* ---- Back to top ---- */
 .footer-to-top {
   position: fixed;
-  right: 26px;
-  bottom: 26px;
+  right: max(26px, env(safe-area-inset-right));
+  bottom: max(26px, env(safe-area-inset-bottom));
   z-index: 40;
   width: 46px;
   height: 46px;
@@ -533,79 +557,60 @@ a.footer-contact-card:focus-visible {
 }
 
 /* ==========================================================================
-   Responsive — tuned across desktop, tablet, and mobile breakpoints
+   Responsive — desktop → tablet → phone, no gaps, no overflow
    ========================================================================== */
 
-/* ---- Large tablets / small laptops ---- */
+/* ---- Laptops / large tablets ---- */
 @media (max-width: 1080px) {
-  .footer-inner {
-    padding: 42px 26px 0;
-  }
-  .footer-top {
-    gap: 28px;
-  }
-  .footer-trust {
-    padding: 22px 26px;
-  }
-  .footer-bottom {
-    padding: 20px 26px 26px;
-  }
+  .footer-inner { padding: 42px 24px 0; }
+  .footer-top { gap: 28px; }
+  .footer-trust { padding: 22px 24px; }
+  .footer-bottom { padding: 20px 24px 26px; }
 }
 
-/* ---- Tablets: collapse trust strip centering + squeeze grid ---- */
-@media (max-width: 900px) {
-  .footer-trust {
-    justify-content: center;
-    text-align: center;
-  }
-  .footer-trust-item {
-    white-space: normal;
-    justify-content: center;
-  }
-}
-
-@media (max-width: 940px) {
+/* ---- Tablets: 2-column grid, trust strip becomes a 2x2 grid ---- */
+@media (max-width: 1024px) {
   .footer-top {
     grid-template-columns: 1fr 1fr;
-    row-gap: 32px;
+    row-gap: 34px;
     column-gap: 24px;
   }
   .footer-contact-cards {
     grid-column: span 2;
   }
-  .footer-logo-icon {
-    height: 120px;
+  .footer-logo-icon { height: 120px; }
+
+  .footer-trust {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-content: initial;
+    text-align: left;
+    gap: 16px 20px;
+  }
+  .footer-trust-item {
+    white-space: normal;
   }
 }
 
 /* ---- Small tablets / large phones ---- */
 @media (max-width: 768px) {
-  .footer-inner {
-    padding: 36px 22px 0;
-  }
-  .footer-top {
-    gap: 28px;
-    padding-bottom: 32px;
-  }
-  .footer-tagline {
-    max-width: none;
-  }
-  .footer-bottom {
-    padding: 18px 22px 24px;
-  }
-  .footer-wave svg {
-    height: 40px;
-  }
+  .footer-inner { padding: 36px 20px 0; }
+  .footer-top { gap: 28px; padding-bottom: 32px; }
+  .footer-tagline { max-width: none; }
+  .footer-bottom { padding: 18px 20px 24px; }
+  .footer-wave svg { height: 40px; }
 }
 
-/* ---- Phones ---- */
-@media (max-width: 620px) {
+/* ---- Phones: everything stacks to a single centered column ---- */
+@media (max-width: 600px) {
   .footer-top {
     grid-template-columns: 1fr;
+    row-gap: 30px;
   }
   .footer-contact-cards {
     grid-column: span 1;
   }
+
   .footer-brand {
     align-items: center;
     text-align: center;
@@ -613,14 +618,11 @@ a.footer-contact-card:focus-visible {
   .footer-logo-panel {
     justify-content: center;
     width: 100%;
-    margin-bottom: -12px;
   }
-  .footer-logo-icon {
-    height: 100px;
-  }
-  .footer-social {
-    justify-content: center;
-  }
+  .footer-logo-icon { height: 92px; }
+  .footer-tagline { max-width: 42ch; margin: 0 auto; }
+  .footer-social { justify-content: center; }
+
   .footer-column {
     align-items: center;
     text-align: center;
@@ -632,60 +634,54 @@ a.footer-contact-card:focus-visible {
   .footer-column:hover .footer-heading::after {
     transform: translateX(-50%);
   }
-  .footer-contact-card {
-    padding: 11px 12px;
+  .footer-column a:hover,
+  .footer-column a:focus-visible {
+    transform: none; /* centered items shouldn't shift sideways */
   }
+
+  .footer-contact-card { padding: 11px 12px; }
+
+  .footer-trust {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 20px 20px;
+    gap: 14px;
+  }
+  .footer-trust-item {
+    justify-content: center;
+  }
+
   .footer-bottom {
     flex-direction: column;
     text-align: center;
     gap: 8px;
   }
-  .footer-to-top {
-    right: 16px;
-    bottom: 16px;
-    width: 42px;
-    height: 42px;
-  }
-}
 
-@media (max-width: 560px) {
-  .footer-trust {
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    padding: 22px 20px;
-  }
-  .footer-trust-item {
-    font-size: 13px;
+  .footer-to-top {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
   }
 }
 
 /* ---- Very small phones ---- */
-@media (max-width: 400px) {
-  .footer-inner {
-    padding: 30px 16px 0;
-  }
-  .footer-trust {
-    padding: 18px 16px;
-  }
-  .footer-bottom {
-    padding: 16px 16px 20px;
-  }
-  .footer-tagline {
-    font-size: 13.5px;
-  }
-  .footer-logo-icon {
-    height: 84px;
-  }
-  .footer-contact-text {
-    font-size: 13px;
-  }
+@media (max-width: 420px) {
+  .footer-inner { padding: 28px 16px 0; }
+  .footer-trust { padding: 18px 16px; }
+  .footer-bottom { padding: 16px 16px 20px; }
+  .footer-tagline { font-size: 13.5px; }
+  .footer-logo-icon { height: 78px; }
+  .footer-contact-text { font-size: 13px; }
+  .footer-contact-card { gap: 10px; padding: 10px 11px; }
+  .footer-contact-icon { width: 32px; height: 32px; }
   .footer-to-top {
-    right: 12px;
-    bottom: 12px;
-    width: 38px;
-    height: 38px;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: 40px;
+    height: 40px;
   }
+  .footer-social-icon { width: 38px; height: 38px; }
 }
 
 /* ---- Reduced motion ---- */
