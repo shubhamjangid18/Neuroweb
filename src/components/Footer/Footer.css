@@ -183,25 +183,6 @@
   color: var(--footer-accent);
 }
 
-@media (max-width: 900px) {
-  .footer-trust {
-    justify-content: center;
-    text-align: center;
-  }
-  .footer-trust-item {
-    white-space: normal;
-  }
-}
-
-@media (max-width: 560px) {
-  .footer-trust {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 22px 24px;
-  }
-}
-
 /* ---- Main content ---- */
 .footer-inner {
   position: relative;
@@ -224,6 +205,7 @@
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.7s ease, transform 0.7s ease;
+  min-width: 0; /* prevent grid children from forcing overflow */
 }
 .footer.in-view .footer-brand { transition-delay: 0ms; }
 .footer.in-view .footer-top .footer-column:nth-of-type(2) { transition-delay: 90ms; }
@@ -278,6 +260,7 @@
   z-index: 1;
   display: block;
   height: 150px;
+  max-width: 100%;
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 4px 18px rgba(76, 141, 255, 0.25));
@@ -446,6 +429,7 @@ a.footer-contact-card:focus-visible {
   font-size: 14px;
   font-weight: 600;
   line-height: 1.4;
+  min-width: 0;
 }
 
 .footer-contact-text small {
@@ -548,17 +532,73 @@ a.footer-contact-card:focus-visible {
   color: var(--footer-gold-ink);
 }
 
-/* ---- Responsive ---- */
+/* ==========================================================================
+   Responsive — tuned across desktop, tablet, and mobile breakpoints
+   ========================================================================== */
+
+/* ---- Large tablets / small laptops ---- */
+@media (max-width: 1080px) {
+  .footer-inner {
+    padding: 42px 26px 0;
+  }
+  .footer-top {
+    gap: 28px;
+  }
+  .footer-trust {
+    padding: 22px 26px;
+  }
+  .footer-bottom {
+    padding: 20px 26px 26px;
+  }
+}
+
+/* ---- Tablets: collapse trust strip centering + squeeze grid ---- */
+@media (max-width: 900px) {
+  .footer-trust {
+    justify-content: center;
+    text-align: center;
+  }
+  .footer-trust-item {
+    white-space: normal;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 940px) {
   .footer-top {
     grid-template-columns: 1fr 1fr;
-    row-gap: 36px;
+    row-gap: 32px;
+    column-gap: 24px;
   }
   .footer-contact-cards {
     grid-column: span 2;
   }
+  .footer-logo-icon {
+    height: 120px;
+  }
 }
 
+/* ---- Small tablets / large phones ---- */
+@media (max-width: 768px) {
+  .footer-inner {
+    padding: 36px 22px 0;
+  }
+  .footer-top {
+    gap: 28px;
+    padding-bottom: 32px;
+  }
+  .footer-tagline {
+    max-width: none;
+  }
+  .footer-bottom {
+    padding: 18px 22px 24px;
+  }
+  .footer-wave svg {
+    height: 40px;
+  }
+}
+
+/* ---- Phones ---- */
 @media (max-width: 620px) {
   .footer-top {
     grid-template-columns: 1fr;
@@ -569,6 +609,14 @@ a.footer-contact-card:focus-visible {
   .footer-brand {
     align-items: center;
     text-align: center;
+  }
+  .footer-logo-panel {
+    justify-content: center;
+    width: 100%;
+    margin-bottom: -12px;
+  }
+  .footer-logo-icon {
+    height: 100px;
   }
   .footer-social {
     justify-content: center;
@@ -584,15 +632,59 @@ a.footer-contact-card:focus-visible {
   .footer-column:hover .footer-heading::after {
     transform: translateX(-50%);
   }
+  .footer-contact-card {
+    padding: 11px 12px;
+  }
   .footer-bottom {
     flex-direction: column;
     text-align: center;
+    gap: 8px;
   }
   .footer-to-top {
     right: 16px;
     bottom: 16px;
     width: 42px;
     height: 42px;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-trust {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 20px;
+  }
+  .footer-trust-item {
+    font-size: 13px;
+  }
+}
+
+/* ---- Very small phones ---- */
+@media (max-width: 400px) {
+  .footer-inner {
+    padding: 30px 16px 0;
+  }
+  .footer-trust {
+    padding: 18px 16px;
+  }
+  .footer-bottom {
+    padding: 16px 16px 20px;
+  }
+  .footer-tagline {
+    font-size: 13.5px;
+  }
+  .footer-logo-icon {
+    height: 84px;
+  }
+  .footer-contact-text {
+    font-size: 13px;
+  }
+  .footer-to-top {
+    right: 12px;
+    bottom: 12px;
+    width: 38px;
+    height: 38px;
   }
 }
 
