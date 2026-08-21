@@ -240,20 +240,26 @@
 .footer-brand,
 .footer-column,
 .footer-contact-cards {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
   min-width: 0; /* prevent grid children from forcing overflow */
-}
-.footer.in-view .footer-brand { transition-delay: 0ms; }
-.footer.in-view .footer-top .footer-column:nth-of-type(2) { transition-delay: 90ms; }
-.footer.in-view .footer-top .footer-column:nth-of-type(3) { transition-delay: 160ms; }
-.footer.in-view .footer-contact-cards { transition-delay: 230ms; }
-.footer.in-view .footer-brand,
-.footer.in-view .footer-column,
-.footer.in-view .footer-contact-cards {
+  /* Previously these waited for JS (.footer.in-view) to reveal them via
+     opacity/transform. In production that "in-view" class was never
+     getting added — likely the useScrollReveal IntersectionObserver
+     hook silently failing — so this content stayed permanently
+     invisible. Making it visible by default removes that dependency;
+     the fade/slide-up is now a pure-CSS one-time entrance animation
+     that runs on load regardless of any JS state. */
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+  animation: footer-fade-in 0.7s ease both;
+}
+.footer-brand { animation-delay: 0ms; }
+.footer-top .footer-column:nth-of-type(2) { animation-delay: 90ms; }
+.footer-top .footer-column:nth-of-type(3) { animation-delay: 160ms; }
+.footer-contact-cards { animation-delay: 230ms; }
+
+@keyframes footer-fade-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Brand */
@@ -737,7 +743,7 @@ a.footer-contact-card:focus-visible {
   .footer-brand,
   .footer-column,
   .footer-contact-cards {
-    transition: none;
+    animation: none;
     opacity: 1;
     transform: none;
   }
