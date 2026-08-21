@@ -11,6 +11,10 @@
    - logo/tagline overlap fixed for small screens
    - contact cards truncate long text instead of overflowing
    - back-to-top button respects iOS safe-area and has a proper tap target
+   - back-to-top button moves to the bottom-LEFT on mobile so it never
+     collides with a fixed WhatsApp / chat widget sitting bottom-right
+   - footer-bottom gets extra bottom padding on mobile so the copyright
+     line never gets hidden under a fixed bottom-right widget
    ========================================================================== */
 
 .footer,
@@ -639,6 +643,15 @@ a.footer-contact-card:focus-visible {
     transform: none; /* centered items shouldn't shift sideways */
   }
 
+  .footer-contact-cards {
+    align-items: center;
+    text-align: center;
+  }
+  .footer-contact-cards .footer-heading::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
   .footer-contact-card { padding: 11px 12px; }
 
   .footer-trust {
@@ -655,10 +668,16 @@ a.footer-contact-card:focus-visible {
     flex-direction: column;
     text-align: center;
     gap: 8px;
+    /* clear space for a fixed bottom-right widget (e.g. WhatsApp button)
+       so the copyright/credit line never sits underneath it */
+    padding-bottom: max(76px, calc(env(safe-area-inset-bottom) + 76px));
   }
 
+  /* Move off the bottom-right corner on mobile so this button never
+     stacks under a fixed WhatsApp / chat widget in that same corner. */
   .footer-to-top {
-    right: max(16px, env(safe-area-inset-right));
+    right: auto;
+    left: max(16px, env(safe-area-inset-left));
     bottom: max(16px, env(safe-area-inset-bottom));
     width: 44px;
     height: 44px;
@@ -669,14 +688,18 @@ a.footer-contact-card:focus-visible {
 @media (max-width: 420px) {
   .footer-inner { padding: 28px 16px 0; }
   .footer-trust { padding: 18px 16px; }
-  .footer-bottom { padding: 16px 16px 20px; }
+  .footer-bottom {
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 16px;
+  }
   .footer-tagline { font-size: 13.5px; }
   .footer-logo-icon { height: 78px; }
   .footer-contact-text { font-size: 13px; }
   .footer-contact-card { gap: 10px; padding: 10px 11px; }
   .footer-contact-icon { width: 32px; height: 32px; }
   .footer-to-top {
-    right: max(12px, env(safe-area-inset-right));
+    left: max(12px, env(safe-area-inset-left));
     bottom: max(12px, env(safe-area-inset-bottom));
     width: 40px;
     height: 40px;
