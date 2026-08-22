@@ -1,3 +1,4 @@
+// import Loader from './components/Loader/Loader';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import About from './components/About/About';
@@ -18,6 +19,7 @@ import Consultant from './components/Consultant/Consultant';
 function App() {
   return (
     <>
+      {/* <Loader /> */}
       <Navbar />
       <Hero />
       <ContactMarquee />

@@ -2,12 +2,12 @@
    Navbar — floating rounded pill, dark navy theme
    ========================================================= */
 .navbar-wrap {
-  position: fixed;      /* pehle sticky tha */
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 100;
-  padding: 18px clamp(16px, 4vw, 32px) 0;
+  padding: max(14px, env(safe-area-inset-top)) clamp(12px, 4vw, 32px) 0;
   background: transparent;
   animation: navbar-drop-in 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -23,14 +23,82 @@
   }
 }
 
+/* =========================================================
+   Top info bar — phone / email, above the pill
+   ========================================================= */
+.navbar-topbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+  max-height: 36px;
+  opacity: 1;
+  transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, margin 0.4s ease;
+}
+
+.navbar-wrap-scrolled .navbar-topbar {
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.navbar-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 6px 22px 10px;
+}
+
+.navbar-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.navbar-topbar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.navbar-topbar-item svg {
+  color: #22d3ee;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.5));
+}
+
+a.navbar-topbar-item:hover {
+  color: #ffffff;
+}
+
+.navbar-topbar-divider {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .navbar-topbar {
+    display: none;
+  }
+}
+
 .navbar-floating {
   position: relative;
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
   min-height: 78px;
   padding: 8px 14px 8px 20px;
   border-radius: 999px;
@@ -69,6 +137,14 @@
   transform: translateY(1px) scale(0.99);
 }
 
+@media (max-width: 640px) {
+  .navbar-floating {
+    min-height: 78px;
+    padding: 6px 8px 6px 14px;
+    gap: 8px;
+  }
+}
+
 /* =========================================================
    Logo — image only, bigger size, no hover animation
    ========================================================= */
@@ -79,9 +155,6 @@
   align-items: center;
   flex-shrink: 0;
   text-decoration: none;
-
-  /* reset all default <button> styling so it looks exactly like
-     the old <a> tag did — no white box, no border, no shadow */
   background: transparent !important;
   border: none !important;
   outline: none !important;
@@ -112,7 +185,7 @@
 
 @media (max-width: 640px) {
   .navbar-logo-icon {
-    height: 52px;
+    height: 64px;
   }
 }
 
@@ -125,6 +198,7 @@
   display: flex;
   align-items: center;
   gap: 2px;
+  flex-shrink: 0;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 999px;
@@ -245,31 +319,41 @@
 }
 
 /* =========================================================
-   Mobile hamburger toggle
+   Mobile hamburger toggle — premium morph + glow
    ========================================================= */
 .navbar-toggle {
   display: none;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   gap: 5px;
-  width: 32px;
-  height: 32px;
-  background: none;
-  border: none;
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
   cursor: pointer;
   padding: 0;
   position: relative;
-  z-index: 1;
+  z-index: 210;
   flex-shrink: 0;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .navbar-toggle span {
   display: block;
-  width: 100%;
+  width: 16px;
   height: 2px;
   background: #fff;
   border-radius: 2px;
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, width 0.3s ease;
+}
+
+.navbar-toggle-open {
+  background: rgba(34, 211, 238, 0.14);
+  border-color: rgba(34, 211, 238, 0.4);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
 }
 
 .navbar-toggle-open span:nth-child(1) {
@@ -277,6 +361,7 @@
 }
 .navbar-toggle-open span:nth-child(2) {
   opacity: 0;
+  width: 0;
 }
 .navbar-toggle-open span:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
@@ -289,35 +374,174 @@
 }
 
 /* =========================================================
-   Mobile dropdown — glassy dark panel, staggered fade-in
+   Backdrop — dims & blurs the page behind the open mobile menu
+   ========================================================= */
+.navbar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(4, 9, 18, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.navbar-backdrop-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =========================================================
+   Mobile dropdown — glassmorphic panel, staggered reveal
    ========================================================= */
 .navbar-mobile-links {
+  position: relative;
+  z-index: 200;
   max-width: 1100px;
-  margin: 8px auto 0;
+  margin: 10px auto 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 0 clamp(4px, 1vw, 8px);
+  gap: 6px;
+  padding: 14px;
+  border-radius: 22px;
+
+  background: linear-gradient(165deg, rgba(14, 30, 56, 0.92) 0%, rgba(7, 16, 30, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 60px -18px rgba(2, 6, 14, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
   max-height: 0;
   overflow: hidden;
   opacity: 0;
-  transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+  border-width: 0;
+  transition:
+    max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    padding 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .navbar-mobile-links-open {
-  max-height: 420px;
+  max-height: 680px;
   opacity: 1;
+  padding: 14px;
+  margin-top: 10px;
+  border-width: 1px;
 }
 
-.navbar-mobile-links a {
-  color: #10233f;
+.navbar-mobile-links a,
+.navbar-mobile-links > a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
   font-weight: 500;
-  font-size: 0.95rem;
-  padding: 13px 20px;
+  font-size: 1rem;
+  padding: 15px 18px;
   border-radius: 14px;
-  background: #ffffff;
-  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  opacity: 0;
+  transform: translateY(10px);
+  transition: background 0.25s ease, border-color 0.25s ease, opacity 0.4s ease, transform 0.4s ease;
+  transition-delay: 0s;
+}
+
+.navbar-mobile-links-open a {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--i, 0) * 55ms + 60ms);
+}
+
+.navbar-mobile-links a:active {
+  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(34, 211, 238, 0.3);
+}
+
+.navbar-mobile-links a::after {
+  content: '';
+  margin-left: auto;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid rgba(34, 211, 238, 0.7);
+  border-right: 2px solid rgba(34, 211, 238, 0.7);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* Mobile contact block — phone + email + hours inside the dropdown */
+.navbar-mobile-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0 2px;
+  padding: 12px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.navbar-mobile-links-open .navbar-mobile-contact {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--i, 4) * 55ms + 60ms);
+}
+
+.navbar-mobile-contact a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 10px 12px;
+  border-radius: 12px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.navbar-mobile-contact a:active {
+  background: rgba(34, 211, 238, 0.08);
+  color: #fff;
+}
+
+.navbar-mobile-contact .navbar-contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #22d3ee;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  flex-shrink: 0;
+}
+
+.navbar-mobile-hours {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding: 10px 12px;
+}
+
+.navbar-mobile-hours svg {
+  color: #22d3ee;
+  flex-shrink: 0;
 }
 
 .navbar-cta-mobile {
@@ -325,17 +549,44 @@
   background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
   color: #fff;
   border: none;
-  padding: 14px 20px;
+  padding: 16px 20px;
   border-radius: 14px;
   font-weight: 600;
+  font-size: 0.98rem;
   font-family: var(--font-body);
   cursor: pointer;
   text-align: center;
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.7);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.55), 0 10px 24px -8px rgba(0, 0, 0, 0.5);
+
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.25s ease;
+}
+
+.navbar-mobile-links-open .navbar-cta-mobile {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--i, 5) * 55ms + 60ms);
 }
 
 .navbar-cta-mobile:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+  box-shadow: 0 0 26px rgba(34, 211, 238, 0.75);
+}
+
+@media (min-width: 1025px) {
+  .navbar-backdrop,
+  .navbar-mobile-links {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar-mobile-links a,
+  .navbar-mobile-links > a {
+    padding: 13px 16px;
+    font-size: 0.94rem;
+  }
 }
 
 /* =========================================================
@@ -346,8 +597,21 @@
   .navbar-floating::before,
   .navbar-pill a::before,
   .navbar-cta,
-  .navbar-cta::before {
+  .navbar-cta::before,
+  .navbar-toggle span,
+  .navbar-backdrop,
+  .navbar-mobile-links,
+  .navbar-mobile-links a,
+  .navbar-mobile-contact,
+  .navbar-cta-mobile,
+  .navbar-topbar {
     animation: none !important;
     transition: none !important;
+  }
+  .navbar-mobile-links-open a,
+  .navbar-mobile-links-open .navbar-mobile-contact,
+  .navbar-mobile-links-open .navbar-cta-mobile {
+    transform: none !important;
+    opacity: 1 !important;
   }
 }

@@ -1,3 +1,6 @@
+/* Premium font pairing — elegant serif display + clean geometric sans */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
 .hero {
   position: relative;
   min-height: 92vh;
@@ -5,6 +8,7 @@
   align-items: center;
   background: var(--color-navy-950);
   overflow: hidden;
+  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
 }
 
 .hero-canvas {
@@ -79,26 +83,39 @@
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 700px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: calc(var(--space-lg) + 96px) var(--space-md) var(--space-lg);
+  /* Pushed down clear of the fixed navbar (topbar + pill + safe gap) */
+  padding: 190px var(--space-md) var(--space-lg);
   text-align: center;
+}
+
+@media (max-width: 640px) {
+  .hero-content {
+    /* topbar is hidden on mobile, so navbar is shorter */
+    padding: 130px var(--space-md) var(--space-lg);
+  }
 }
 
 .hero-badge {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: rgba(47, 184, 172, 0.12);
-  border: 1px solid rgba(47, 184, 172, 0.35);
+  gap: 9px;
+  background: rgba(47, 184, 172, 0.1);
+  border: 1px solid rgba(47, 184, 172, 0.32);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   color: var(--color-teal-500);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.03em;
-  padding: 7px 16px;
+  font-family: 'Plus Jakarta Sans', var(--font-mono), sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 18px;
   border-radius: 999px;
   margin-bottom: var(--space-sm);
+  box-shadow: 0 4px 18px rgba(47, 184, 172, 0.12);
 }
 
 .hero-badge-dot {
@@ -131,20 +148,32 @@
   100% { transform: scale(2.6); opacity: 0; }
 }
 
+/* =========================================================
+   Premium headline typography
+   ========================================================= */
 .hero-title {
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-  line-height: 1.15;
-  color: white;
+  font-family: 'Fraunces', var(--font-display), serif;
+  font-optical-sizing: auto;
+  font-size: clamp(2.4rem, 5.4vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: #ffffff;
   margin-bottom: var(--space-sm);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
 }
 
 .hero-title-gradient {
-  background: linear-gradient(90deg, #4FD8CC, var(--color-teal-500) 60%, #7FE8DE);
-  background-size: 200% auto;
+  display: inline-block;
+  font-style: italic;
+  font-weight: 500;
+  background: linear-gradient(90deg, #4FD8CC 0%, var(--color-teal-500) 45%, #9FF0E6 75%, var(--color-teal-500) 100%);
+  background-size: 250% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: gradientShift 6s ease-in-out infinite;
+  filter: drop-shadow(0 2px 16px rgba(47, 184, 172, 0.28));
 }
 
 @keyframes gradientShift {
@@ -153,9 +182,12 @@
 }
 
 .hero-subtitle {
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.7);
+  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+  color: rgba(255, 255, 255, 0.68);
   max-width: 540px;
   margin: 0 auto var(--space-md);
 }
@@ -172,16 +204,17 @@
   position: relative;
   overflow: hidden;
   border: none;
-  font-family: var(--font-body);
+  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  background: var(--color-teal-500);
+  background: linear-gradient(135deg, var(--color-teal-500), var(--color-teal-600));
   color: white;
-  padding: 14px 28px;
+  padding: 15px 30px;
   border-radius: var(--radius);
   text-decoration: none;
-  font-weight: 600;
-  transition: background 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: 0 8px 24px rgba(47, 184, 172, 0.25);
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+  box-shadow: 0 10px 28px rgba(47, 184, 172, 0.3);
 }
 
 .hero-btn-primary::before {
@@ -201,15 +234,18 @@
 }
 
 .hero-btn-primary:hover {
-  background: var(--color-teal-600);
-  box-shadow: 0 12px 32px rgba(47, 184, 172, 0.35);
+  background: linear-gradient(135deg, var(--color-teal-600), var(--color-teal-500));
+  box-shadow: 0 14px 36px rgba(47, 184, 172, 0.4);
+  transform: translateY(-1px);
 }
 
 .hero-btn-secondary {
   color: white;
-  padding: 14px 20px;
-  text-decoration: none;
+  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
   font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 15px 20px;
+  text-decoration: none;
   opacity: 0.85;
   transition: opacity 0.2s ease;
 }
@@ -243,14 +279,17 @@
 }
 
 .hero-stat-number {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-family: 'Fraunces', var(--font-display), serif;
+  font-size: 1.5rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--color-teal-500);
 }
 
 .hero-stat-label {
+  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
   font-size: 0.75rem;
+  letter-spacing: 0.02em;
   color: rgba(255, 255, 255, 0.6);
   margin-top: 2px;
 }
