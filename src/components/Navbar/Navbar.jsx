@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import "./Navbar.css";
 import { useBookingModal } from "../../context/BookingModalContext";
-import logo from "../../assets/images/neurologylogo.png";
+import logo from "../../assets/images/neurologylogo_cropped.png";
 
 const CONTACT_PHONE = "+91 98765 43210";
 const CONTACT_PHONE_HREF = "+919876543210";

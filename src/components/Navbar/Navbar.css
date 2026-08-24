@@ -100,7 +100,7 @@ a.navbar-topbar-item:hover {
   justify-content: space-between;
   gap: 14px;
   min-height: 78px;
-  padding: 8px 14px 8px 20px;
+  padding: 6px 14px 6px 20px;
   border-radius: 999px;
 
   background: linear-gradient(160deg, #0b1e3d 0%, #081527 100%);
@@ -139,14 +139,22 @@ a.navbar-topbar-item:hover {
 
 @media (max-width: 640px) {
   .navbar-floating {
-    min-height: 78px;
-    padding: 6px 8px 6px 14px;
+    min-height: 66px;
+    padding: 5px 8px 5px 14px;
     gap: 8px;
   }
 }
 
+@media (max-width: 380px) {
+  .navbar-floating {
+    min-height: 58px;
+    padding: 4px 6px 4px 10px;
+    gap: 6px;
+  }
+}
+
 /* =========================================================
-   Logo — image only, bigger size, no hover animation
+   Logo — image only, fills the pill height, no hover animation
    ========================================================= */
 .navbar-logo {
   position: relative;
@@ -178,14 +186,26 @@ a.navbar-topbar-item:hover {
 
 .navbar-logo-icon {
   width: auto;
-  height: 100px;
+  height: 62px;
   object-fit: contain;
   display: block;
 }
 
+@media (max-width: 1024px) {
+  .navbar-logo-icon {
+    height: 54px;
+  }
+}
+
 @media (max-width: 640px) {
   .navbar-logo-icon {
-    height: 64px;
+    height: 46px;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar-logo-icon {
+    height: 38px;
   }
 }
 
@@ -370,6 +390,17 @@ a.navbar-topbar-item:hover {
 @media (max-width: 1024px) {
   .navbar-toggle {
     display: flex;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar-toggle span {
+    width: 13px;
   }
 }
 
